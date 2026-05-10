@@ -12,15 +12,169 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* === Weather Animated Background === */
+
+.sun-ray {
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 200px;
+  height: 600px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 223, 100, 0.3) 0%,
+    transparent 100%
+  );
+  transform-origin: top center;
+  animation: sun-rotate 8s ease-in-out infinite;
+}
+.sun-ray-1 { animation-delay: 0s; }
+.sun-ray-2 { animation-delay: 2.5s; transform: rotate(30deg); }
+.sun-ray-3 { animation-delay: 5s; transform: rotate(-20deg); }
+
+@keyframes sun-rotate {
+  0%, 100% { opacity: 0.3; transform: rotate(-10deg); }
+  50% { opacity: 0.6; transform: rotate(10deg); }
+}
+
+.cloud {
+  position: absolute;
+  width: 120px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  animation: cloud-drift linear infinite;
+}
+.cloud::before {
+  content: "";
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: inherit;
+  border-radius: 50%;
+  top: -30px;
+  left: 20px;
+}
+.cloud::after {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 50px;
+  background: inherit;
+  border-radius: 50%;
+  top: -20px;
+  left: 50px;
+}
+.cloud-1 { top: 10%; animation-duration: 25s; width: 140px; }
+.cloud-2 { top: 25%; animation-duration: 35s; animation-delay: 5s; width: 100px; opacity: 0.5; }
+.cloud-3 { top: 40%; animation-duration: 30s; animation-delay: 10s; width: 160px; opacity: 0.4; }
+.cloud-4 { top: 55%; animation-duration: 28s; animation-delay: 3s; width: 110px; opacity: 0.3; }
+.cloud-5 { top: 15%; animation-duration: 40s; animation-delay: 8s; width: 90px; opacity: 0.35; }
+
+@keyframes cloud-drift {
+  0% { left: -200px; }
+  100% { left: calc(100% + 200px); }
+}
+
+.fog-layer {
+  position: absolute;
+  width: 200%;
+  height: 33%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 25%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.4) 75%,
+    transparent 100%
+  );
+  animation: fog-drift linear infinite;
+}
+.fog-layer-1 { top: 20%; animation-duration: 15s; opacity: 0.5; }
+.fog-layer-2 { top: 45%; animation-duration: 20s; animation-delay: 5s; opacity: 0.4; }
+.fog-layer-3 { top: 65%; animation-duration: 18s; animation-delay: 10s; opacity: 0.3; }
+
+@keyframes fog-drift {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.raindrop {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(transparent, rgba(174, 194, 224, 0.6));
+  animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0.3; }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+}
+
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  animation: lightning-flash 4s ease-in-out infinite;
+}
+
+@keyframes lightning-flash {
+  0%, 88%, 92%, 96%, 100% { background: rgba(255, 255, 255, 0); }
+  89%, 91% { background: rgba(255, 255, 255, 0.15); }
+  90% { background: rgba(255, 255, 255, 0.4); }
+  95% { background: rgba(255, 255, 255, 0.2); }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .weather-animation * {
+    animation: none !important;
+  }
+  .sun-ray,
+  .cloud,
+  .fog-layer,
+  .raindrop,
+  .snowflake,
+  .lightning,
+  .star {
+    animation: none !important;
+    opacity: 0.3;
+  }
 }
